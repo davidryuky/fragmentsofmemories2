@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fragmentos de Memórias: A Canção do Vazio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-bg: #0d0202;
+        --color-accent: #5e0b0b;
+        --color-stone-border: #3d0a0a;
+        --color-stone-border-light: #8b0000;
+        --color-text-primary: #e2d1c3;
+        --color-text-secondary: #a08c7d;
+        --glow-color: rgba(139, 0, 0, 0.6);
+        --parchment-bg: #1c0a0a;
+        --parchment-text: #d1b1b1;
+      }
+
+      body {
+        font-family: 'Lora', serif;
+        color: var(--color-text-primary);
+        background-color: var(--color-bg);
+        background-image: 
+            radial-gradient(ellipse at center, rgba(60, 10, 10, 0.4) 0%, rgba(13, 2, 2, 1) 80%),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+      }
+      
+      h1, h2, h3, h4, h5, h6, .font-cinzel {
+        font-family: 'Cinzel', serif;
+        letter-spacing: 0.15em;
+      }
+
+      .ornate-box {
+        background-color: rgba(20, 5, 5, 0.8);
+        border: 2px solid var(--color-stone-border);
+        box-shadow: 0 0 30px rgba(0,0,0,0.9), inset 0 0 20px rgba(74, 10, 10, 0.3);
+        position: relative;
+        border-image-source: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cstyle%3Epath %7B fill: %235e0b0b; %7D%3C/style%3E%3Cpath d='M0 0 H30 V5 H5 V30 H0z' /%3E%3Cpath d='M100 0 H70 V5 H95 V30 H100z' /%3E%3Cpath d='M0 100 H30 V95 H5 V70 H0z' /%3E%3Cpath d='M100 100 H70 V95 H95 V70 H100z' /%3E%3C/svg%3E");
+        border-image-slice: 30;
+        border-image-width: 30px;
+        padding: 2.5rem;
+      }
+
+      .btn-stone {
+        font-family: 'Cinzel', serif;
+        color: var(--color-text-primary);
+        border: 1px solid var(--color-stone-border);
+        background: linear-gradient(145deg, #2a0505, #150202);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 0.75rem 1.5rem;
+      }
+
+      .btn-stone:not(:disabled):hover {
+          background: linear-gradient(145deg, #4a0404, #2a0505);
+          border-color: var(--color-stone-border-light);
+          color: #ff6666;
+          text-shadow: 0 0 10px var(--glow-color);
+          transform: translateY(-2px);
+      }
+
+      .btn-choice {
+        position: relative;
+        text-align: left;
+        color: var(--color-text-secondary);
+        border-left: 3px solid var(--color-stone-border);
+        background-color: rgba(40, 0, 0, 0.1);
+        padding: 1rem 1rem 1rem 3rem;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+
+      .btn-choice::before {
+          content: '∮';
+          position: absolute;
+          left: 1rem;
+          font-size: 1.5rem;
+          color: var(--color-stone-border);
+          transition: all 0.3s ease;
+      }
+
+      .btn-choice:not(:disabled):hover {
+          background-color: rgba(100, 0, 0, 0.2);
+          border-left-color: var(--color-stone-border-light);
+          color: var(--color-text-primary);
+          padding-left: 3.5rem;
+      }
+
+      .btn-choice:not(:disabled):hover::before {
+          color: var(--color-stone-border-light);
+          text-shadow: 0 0 10px red;
+      }
+
+      .parchment {
+        background-color: var(--parchment-bg);
+        color: var(--parchment-text);
+        border: 1px solid #4a0404;
+        box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+      }
+
+      @keyframes music-float {
+        0% { transform: translateY(0) rotate(0); opacity: 0.5; }
+        50% { transform: translateY(-10px) rotate(5deg); opacity: 1; }
+        100% { transform: translateY(0) rotate(0); opacity: 0.5; }
+      }
+      .music-note {
+        animation: music-float 3s infinite ease-in-out;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
