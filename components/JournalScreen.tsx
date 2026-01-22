@@ -1,22 +1,37 @@
 
 import React, { useState } from 'react';
-import { Journal, JournalEntry } from '../types';
+import { Journal, JournalEntry, JournalCategory } from '../types';
 
-type JournalCategory = keyof Journal | 'inventory';
+type TabType = 'mysteries' | 'characters' | 'places' | 'inventory';
 
 const JournalScreen: React.FC<{ journal: Journal; inventory: string[]; onClose: () => void }> = ({ journal, inventory, onClose }) => {
-  const [activeCategory, setActiveCategory] = useState<JournalCategory>('mysteries');
+  const [activeTab, setActiveTab] = useState<TabType>('mysteries');
 
-  const categories = [
+  const tabs = [
     { id: 'mysteries', name: 'Mistérios' },
     { id: 'characters', name: 'Personagens' },
     { id: 'places', name: 'Lugares' },
     { id: 'inventory', name: 'Inventário' },
   ];
 
+  // Agrupamento de categorias para as abas da UI
+  const getEntriesForTab = (tab: TabType): JournalEntry[] => {
+    switch (tab) {
+      case 'mysteries':
+        return [...journal.mysteries, ...journal.revelations, ...journal.progress, ...journal.fragments];
+      case 'characters':
+        return [...journal.characters, ...journal.enemies];
+      case 'places':
+        return [...journal.places, ...journal.locations];
+      default:
+        return [];
+    }
+  };
+
   const renderEntry = (entry: JournalEntry) => (
     <div key={entry.id} className="border-b border-red-950/20 py-6 last:border-b-0">
         <h3 className="font-cinzel text-xl text-red-900 mb-2">{entry.title}</h3>
+        <span className="text-[10px] uppercase tracking-widest text-red-800/50 mb-2 block">{entry.category}</span>
         {entry.text.map((p, i) => (
             <p key={i} className="text-stone-800 mb-2 leading-relaxed italic">{p}</p>
         ))}
@@ -27,7 +42,6 @@ const JournalScreen: React.FC<{ journal: Journal; inventory: string[]; onClose: 
     <div className="fixed inset-0 bg-black/95 flex items-center justify-center z-[60] p-4" onClick={onClose}>
       <div className="w-full max-w-5xl h-[85vh] bg-stone-100 shadow-2xl flex flex-col md:flex-row relative ornate-box !p-0 overflow-hidden" onClick={(e) => e.stopPropagation()}>
         
-        {/* Botão Flutuante de Fechar (Desktop e Mobile) */}
         <button 
           onClick={onClose}
           className="absolute top-4 right-4 z-50 p-2 bg-red-950 text-white rounded-full hover:bg-red-700 transition-all shadow-xl border border-red-500/30 scale-100 hover:scale-110"
@@ -42,13 +56,13 @@ const JournalScreen: React.FC<{ journal: Journal; inventory: string[]; onClose: 
             <div>
               <h2 className="font-cinzel text-2xl text-stone-800 mb-6 text-center border-b border-stone-400 pb-2">O Livro de Elian</h2>
               <nav className="flex flex-col gap-1">
-                  {categories.map(cat => (
+                  {tabs.map(tab => (
                     <button 
-                      key={cat.id}
-                      onClick={() => setActiveCategory(cat.id as JournalCategory)}
-                      className={`font-cinzel p-3 text-left transition-all ${activeCategory === cat.id ? 'bg-red-950 text-white shadow-lg' : 'text-stone-600 hover:bg-stone-300'}`}
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id as TabType)}
+                      className={`font-cinzel p-3 text-left transition-all ${activeTab === tab.id ? 'bg-red-950 text-white shadow-lg' : 'text-stone-600 hover:bg-stone-300'}`}
                     >
-                      {cat.name}
+                      {tab.name}
                     </button>
                   ))}
               </nav>
@@ -58,12 +72,12 @@ const JournalScreen: React.FC<{ journal: Journal; inventory: string[]; onClose: 
               onClick={onClose}
               className="mt-4 p-4 font-cinzel text-sm border-t-2 border-stone-400 bg-stone-300 text-stone-800 hover:bg-red-950 hover:text-white transition-all uppercase tracking-widest font-bold"
             >
-              FECHAR DIÁRIO
+              RETORNAR
             </button>
         </aside>
         
         <main className="flex-grow p-8 overflow-y-auto parchment bg-[#f4ece1]">
-            {activeCategory === 'inventory' ? (
+            {activeTab === 'inventory' ? (
                 <div className="animate-fade-in">
                     <h2 className="font-cinzel text-3xl text-red-900 mb-8 border-b-2 border-red-950/30">Posses Malditas</h2>
                     {inventory.length > 0 ? (
@@ -81,9 +95,9 @@ const JournalScreen: React.FC<{ journal: Journal; inventory: string[]; onClose: 
                 </div>
             ) : (
                 <div className="animate-fade-in">
-                    <h2 className="font-cinzel text-3xl text-red-900 mb-8 border-b-2 border-red-950/30">{categories.find(c => c.id === activeCategory)?.name}</h2>
-                    {journal[activeCategory as keyof Journal].length > 0 ? (
-                        journal[activeCategory as keyof Journal].map(renderEntry)
+                    <h2 className="font-cinzel text-3xl text-red-900 mb-8 border-b-2 border-red-950/30">{tabs.find(c => c.id === activeTab)?.name}</h2>
+                    {getEntriesForTab(activeTab).length > 0 ? (
+                        getEntriesForTab(activeTab).map(renderEntry)
                     ) : (
                         <p className="italic text-stone-500 text-center py-12">Nenhuma anotação foi feita sobre este assunto ainda.</p>
                     )}

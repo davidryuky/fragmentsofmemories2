@@ -25,6 +25,12 @@ export const MainMenu: React.FC<MainMenuProps> = ({ onNewGame, onContinue, hasSa
   const [view, setView] = useState<MenuView>('dedication');
 
   const handleDedicationContinue = () => {
+    // Tenta entrar em tela cheia no mobile/desktop
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.warn(`Erro ao tentar ativar tela cheia: ${err.message}`);
+      });
+    }
     setView('interaction');
   };
 

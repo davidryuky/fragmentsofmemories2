@@ -113,7 +113,12 @@ const GameScreen: React.FC<GameScreenProps> = ({ initialGameState, onExit }) => 
           {!currentNode.isEnding ? (
             <div className="mt-8 pt-6 border-t border-red-950/50 grid grid-cols-1 md:grid-cols-2 gap-3">
               {currentNode.choices.map((choice, index) => {
-                const isLocked = choice.requiredItem && !gameState.inventory.includes(choice.requiredItem);
+                const choiceText = typeof choice.text === 'function' ? choice.text(gameState.inventory) : choice.text;
+                
+                const hasSingleItem = choice.requiredItem ? gameState.inventory.includes(choice.requiredItem) : true;
+                const hasMultipleItems = choice.requiredItems ? choice.requiredItems.every(item => gameState.inventory.includes(item)) : true;
+                const isLocked = !hasSingleItem || !hasMultipleItems;
+
                 return (
                     <button
                         key={index}
@@ -121,7 +126,12 @@ const GameScreen: React.FC<GameScreenProps> = ({ initialGameState, onExit }) => 
                         className={`btn-choice ${isLocked ? 'opacity-40 cursor-not-allowed grayscale' : ''}`}
                         disabled={isLocked}
                     >
-                        {choice.text} {isLocked && <span className="text-[10px] text-red-900 block mt-1">(Requer: {choice.requiredItem})</span>}
+                        {choiceText} 
+                        {isLocked && (
+                          <span className="text-[10px] text-red-900 block mt-1">
+                            (Requer: {choice.requiredItems ? choice.requiredItems.join(', ') : choice.requiredItem})
+                          </span>
+                        )}
                     </button>
                 );
               })}
